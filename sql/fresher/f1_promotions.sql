@@ -1,16 +1,13 @@
 -- F1. Lệnh CREATE TABLE promotions (xem đề). Chỉ tạo bảng promotions, không sửa bảng có sẵn.
-Create Table promotions (
-    id bigint auto_increment primary key,
-    code varchar(20) not null,
-    discount_percent int not null,
-    movie_id bigint,
-    valid_from date not null,
-    valid_to date not null,
-    created_at timestamp not null default current_timestamp,
-
-    constraint uq_promotions_code unique (code),
-    constraint fk_promotions_movie foreign key (movie_id) references movies(id),
-    constraint ck_promotions_discount check (discount_percent between 1 and 50),
-    constraint ck_promotions_dates check (valid_to >= valid_from)
-
+CREATE TABLE promotions (
+    id               BIGINT AUTO_INCREMENT PRIMARY KEY,
+    code             VARCHAR(20) NOT NULL UNIQUE,
+    discount_percent INT         NOT NULL,
+    movie_id         BIGINT      NULL,
+    valid_from       DATE        NOT NULL,
+    valid_to         DATE        NOT NULL,
+    created_at       TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_promotions_movie FOREIGN KEY (movie_id) REFERENCES movies (id),
+    CONSTRAINT ck_promotions_discount CHECK (discount_percent BETWEEN 1 AND 50),
+    CONSTRAINT ck_promotions_dates CHECK (valid_to >= valid_from)
 );
